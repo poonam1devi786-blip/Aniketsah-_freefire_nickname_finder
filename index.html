@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aniket Nickname Finder</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#050816;
+overflow:hidden;
+}
+
+/* Animated Background */
+
+body::before{
+content:'';
+position:absolute;
+width:600px;
+height:600px;
+background:linear-gradient(#00fff2,#ff00c8);
+border-radius:50%;
+filter:blur(120px);
+animation:move 8s infinite alternate;
+opacity:0.5;
+}
+
+@keyframes move{
+0%{
+transform:translate(-200px,-150px);
+}
+100%{
+transform:translate(200px,150px);
+}
+}
+
+/* Main Box */
+
+.container{
+position:relative;
+width:90%;
+max-width:500px;
+padding:30px;
+border-radius:25px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+box-shadow:0 0 25px rgba(0,255,255,0.3);
+text-align:center;
+z-index:1;
+}
+
+.title{
+font-size:32px;
+font-weight:700;
+color:#00fff2;
+margin-bottom:20px;
+text-shadow:0 0 10px #00fff2;
+}
+
+input{
+width:100%;
+padding:15px;
+border:none;
+outline:none;
+border-radius:15px;
+font-size:18px;
+margin-bottom:20px;
+background:rgba(255,255,255,0.1);
+color:white;
+}
+
+input::placeholder{
+color:#ccc;
+}
+
+button{
+padding:14px 35px;
+border:none;
+border-radius:15px;
+background:linear-gradient(45deg,#00fff2,#ff00c8);
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+color:white;
+transition:0.3s;
+box-shadow:0 0 15px #00fff2;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.result-box{
+margin-top:25px;
+padding:20px;
+border-radius:20px;
+background:rgba(255,255,255,0.08);
+min-height:90px;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+#nickname{
+font-size:28px;
+font-weight:bold;
+color:#fff;
+word-break:break-word;
+margin-bottom:15px;
+}
+
+.copy-btn{
+display:none;
+background:#00fff2;
+color:black;
+padding:10px 20px;
+border-radius:12px;
+font-size:16px;
+margin-top:10px;
+}
+
+.footer{
+margin-top:20px;
+font-size:14px;
+color:#aaa;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">
+⚡ Aniket Nickname Finder ⚡
+</div>
+
+<input type="text" id="nameInput" placeholder="Enter Your Name">
+
+<button onclick="generateNickname()">
+Generate Nickname
+</button>
+
+<div class="result-box">
+<div id="nickname">
+Your Stylish Name
+</div>
+
+<button class="copy-btn" id="copyBtn" onclick="copyNickname()">
+Copy Nickname
+</button>
+</div>
+
+<div class="footer">
+🔥 Stylish Gaming Nicknames 🔥
+</div>
+
+</div>
+
+<script>
+
+function generateNickname(){
+
+let name=document.getElementById("nameInput").value;
+
+if(name==""){
+document.getElementById("nickname").innerHTML="❌ Enter Your Name";
+return;
+}
+
+let styles=[
+
+"꧁༒☬"+name+"☬༒꧂",
+
+"★彡["+name+"]彡★",
+
+"⚡"+name+"⚡",
+
+"🔥"+name+" FF🔥",
+
+"『"+name+"』",
+
+"༺"+name+"༻",
+
+"👑"+name+" KING👑",
+
+"๖ۣۜ"+name,
+
+"꧁"+name+"꧂",
+
+"☠️"+name+" X☠️",
+
+"♛"+name+"♛",
+
+"★"+name+" OP★",
+
+"░▒▓█ "+name+" █▓▒░",
+
+"༒"+name+"༒",
+
+"✿"+name+"✿"
+
+];
+
+let random=styles[Math.floor(Math.random()*styles.length)];
+
+document.getElementById("nickname").innerHTML=random;
+
+document.getElementById("copyBtn").style.display="inline-block";
+
+}
+
+/* Copy Function */
+
+function copyNickname(){
+
+let text=document.getElementById("nickname").innerText;
+
+navigator.clipboard.writeText(text);
+
+document.getElementById("copyBtn").innerHTML="✅ Copied";
+
+setTimeout(()=>{
+document.getElementById("copyBtn").innerHTML="Copy Nickname";
+},2000);
+
+}
+
+</script>
+
+</body>
+</html>
